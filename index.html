@@ -1,33 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpportunityOS</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpportunityOS</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.155.0/build/three.module.js"
+    }
+  }
+  </script>
 </head>
 <body>
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <div class="cursor-glow"></div>
+    <div class="cursor-ring"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ripple"></div>
+  </div>
+  <div id="page-loader" class="page-loader" aria-hidden="false">
+    <div class="loader-grid"></div>
+    <div class="loader-holo-ring"></div>
+    <div class="loader-content">
+      <div class="loader-logo" aria-label="OpportunityOS logo">OpportunityOS</div>
+      <div class="loader-title">Initializing OpportunityOS...</div>
+      <div class="loader-subtitle" id="loader-message">Connecting to Global Network...</div>
+      <div class="loader-ring">
+        <span class="ring-segment segment-1"></span>
+        <span class="ring-segment segment-2"></span>
+        <span class="ring-segment segment-3"></span>
+        <span class="ring-center"></span>
+      </div>
+      <div class="loader-progress">
+        <span class="loader-percent" id="loader-percent">0%</span>
+        <div class="loader-bar"><span class="loader-bar-fill" id="loader-bar-fill"></span></div>
+      </div>
+      <div class="loader-particles" id="loader-particles"></div>
+    </div>
+  </div>
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <div class="page-shell" id="home">
     <nav>
-        <div class="logo">OpportunityOS</div>
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Jobs</a></li>
-            <li><a href="#">Internships</a></li>
-            <li><a href="#">Scholarships</a></li>
-            <li><a href="#">About</a></li>
-        </ul>
-        <button class="nav-btn">Sign Up</button>
+      <div class="logo">OpportunityOS</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#statistics">Stats</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+      <button class="nav-btn">Sign Up</button>
     </nav>
 
-    <div class="hero">
-        <h1>Every Skill Deserves an Opportunity.</h1>
-        <p>
-            Connecting talent with jobs, internships,
-            scholarships, freelance work, mentorship,
-            and career growth worldwide.
+    <main class="hero">
+      <div class="hero-copy" data-scroll-section>
+        <span class="eyebrow animate-fade-up" data-scroll style="--delay:0.12s;">Global intelligence for the opportunity economy</span>
+        <h1 class="animate-fade-up" data-scroll style="--delay:0.20s;">OpportunityOS unlocks the world’s next generation of talent.</h1>
+        <p class="animate-fade-up" data-scroll style="--delay:0.30s;">
+          Create a premium talent network with AI-powered discovery, worldwide
+          opportunity routing, and seamless global collaboration.
         </p>
-        <button>Get Started</button>
-    </div>
+        <div class="buttons animate-fade-up" data-scroll style="--delay:0.42s;">
+          <a class="primary" href="#features">Get Started</a>
+          <a class="secondary" href="#roadmap">Explore Platform</a>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-fade-up" data-scroll data-globe-animate style="--delay:0.50s;">
+        <div class="globe-frame">
+          <div id="globe"></div>
+          <div class="globe-lens"></div>
+        </div>
+      </div>
+    </main>
+
+    <section class="section feature-section" id="features" aria-labelledby="features-heading">
+      <div class="section-header animate-fade-up" data-scroll>
+        <span class="section-eyebrow">What makes OpportunityOS unique</span>
+        <h2 id="features-heading">Premium AI intelligence for discovery and placement</h2>
+        <p>Explore the core capabilities designed to scale opportunity matching with precision, speed, and trust.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card animate-fade-up" data-scroll style="--delay:0.08s;">
+          <div class="feature-icon">⟡</div>
+          <h3>Intelligent matching</h3>
+          <p>Connect talent and opportunity with smart signals, context-aware routing, and global reach.</p>
+        </article>
+        <article class="feature-card animate-fade-up" data-scroll style="--delay:0.16s;">
+          <div class="feature-icon">⚡</div>
+          <h3>Real-time signals</h3>
+          <p>Stay ahead with live opportunity trends, engagement insights, and predictive workforce analytics.</p>
+        </article>
+        <article class="feature-card animate-fade-up" data-scroll style="--delay:0.24s;">
+          <div class="feature-icon">🔗</div>
+          <h3>Secure collaboration</h3>
+          <p>Empower teams with private workflows, streamlined approvals, and enterprise-grade controls.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section stats-section" id="statistics" aria-labelledby="statistics-heading">
+      <div class="section-header animate-fade-up" data-scroll>
+        <span class="section-eyebrow">Measured impact</span>
+        <h2 id="statistics-heading">Numbers that show the platform’s momentum</h2>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card animate-fade-up" data-scroll style="--delay:0.08s;">
+          <span class="stat-value" data-counter="92">0</span>
+          <p>Global partner networks</p>
+          <div class="progress-track"><span class="progress-fill" data-progress="0.92"></span></div>
+        </article>
+        <article class="stat-card animate-fade-up" data-scroll style="--delay:0.16s;">
+          <span class="stat-value" data-counter="120">0</span>
+          <p>Countries with active opportunity flows</p>
+          <div class="progress-track"><span class="progress-fill" data-progress="0.84"></span></div>
+        </article>
+        <article class="stat-card animate-fade-up" data-scroll style="--delay:0.24s;">
+          <span class="stat-value" data-counter="87">0</span>
+          <p>Faster placement velocity</p>
+          <div class="progress-track"><span class="progress-fill" data-progress="0.87"></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section roadmap-section" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="section-header animate-fade-up" data-scroll>
+        <span class="section-eyebrow">Roadmap</span>
+        <h2 id="roadmap-heading">A guided journey through OpportunityOS evolution</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item animate-fade-up" data-scroll style="--delay:0.08s;">
+          <div class="timeline-badge completed">✓</div>
+          <div>
+            <h3>Launch intelligence core</h3>
+            <p>Built the first opportunity graph and contextual candidate matching engine.</p>
+          </div>
+        </div>
+        <div class="timeline-item animate-fade-up" data-scroll style="--delay:0.16s;">
+          <div class="timeline-badge">2</div>
+          <div>
+            <h3>Expand global reach</h3>
+            <p>Added international partner connectors, translations, and cross-border workflow support.</p>
+          </div>
+        </div>
+        <div class="timeline-item animate-fade-up" data-scroll style="--delay:0.24s;">
+          <div class="timeline-badge">3</div>
+          <div>
+            <h3>Enterprise scale</h3>
+            <p>Launched secure collaboration hubs, analytics dashboards, and compliance tools.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer id="footer" class="footer-section animate-fade-up" data-scroll>
+      <div class="footer-copy">
+        <p>OpportunityOS brings the future of talent discovery and opportunity orchestration into one elegant platform.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#statistics">Stats</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+      <div class="social-links">
+        <a href="#">Twitter</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Github</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function showError(message) {
+      let overlay = document.getElementById('error-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'error-overlay';
+        overlay.style.position = 'fixed';
+        overlay.style.left = '20px';
+        overlay.style.bottom = '20px';
+        overlay.style.zIndex = 9999;
+        overlay.style.padding = '16px 20px';
+        overlay.style.borderRadius = '16px';
+        overlay.style.background = 'rgba(8, 12, 28, 0.96)';
+        overlay.style.color = '#f8fdfd';
+        overlay.style.fontSize = '0.95rem';
+        overlay.style.maxWidth = '480px';
+        overlay.style.boxShadow = '0 30px 90px rgba(0, 140, 255, 0.2)';
+        overlay.style.lineHeight = '1.4';
+        overlay.style.whiteSpace = 'pre-wrap';
+        document.body.appendChild(overlay);
+      }
+      overlay.textContent = message;
+    }
+    window.addEventListener('error', (event) => {
+      showError('JS ERROR: ' + event.message + '\n' + event.filename + ':' + event.lineno);
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      showError('REJECTION: ' + (event.reason && event.reason.message ? event.reason.message : event.reason));
+    });
+  </script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
 
