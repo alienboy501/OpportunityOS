@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Verify your OpportunityOS email address securely." />
+    <title>Verify Email | OpportunityOS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-glow glow-a" aria-hidden="true"></div>
+    <div class="page-glow glow-b" aria-hidden="true"></div>
+
+    <main class="auth-shell single-column">
+      <section class="form-panel" aria-labelledby="verify-title">
+        <div class="form-card verify-card">
+          <div class="form-header">
+            <p class="card-eyebrow">Protect your account</p>
+            <h2 id="verify-title">Verify Your Email</h2>
+            <p>We’ve sent a verification link to your inbox. Please check your email and click the link to activate your account.</p>
+          </div>
+
+          <div class="verify-illustration" aria-hidden="true">
+            <div class="verify-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 2 8 6 8-6" />
+              </svg>
+            </div>
+          </div>
+
+          <div id="verify-status" class="verify-status" role="status" aria-live="polite">Waiting for verification...</div>
+
+          <div class="verify-actions">
+            <button class="submit-btn" id="resend-btn" type="button">
+              <span class="btn-label">Resend Verification Email</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <p class="verify-timer" id="verify-timer" aria-live="polite"></p>
+            <p class="login-link"><a id="change-email-link" href="index.html">Use a Different Email Address</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="verify-email.js"></script>
+  </body>
+</html>

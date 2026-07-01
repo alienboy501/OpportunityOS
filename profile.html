@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile | OpportunityOS</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body class="profile-page">
+    <div class="page-glow glow-a"></div>
+    <div class="page-glow glow-b"></div>
+
+    <div class="profile-shell">
+      <aside class="sidebar" id="profile-sidebar">
+        <div class="sidebar-top">
+          <div class="brand-row">
+            <div class="brand-mark">O</div>
+            <div>
+              <p class="brand-name">OpportunityOS</p>
+              <p class="brand-subtitle">Profile hub</p>
+            </div>
+          </div>
+
+          <div class="profile-card">
+            <div class="avatar-shell">
+              <img id="sidebar-avatar" class="avatar-image" src="" alt="Current user profile" />
+              <span class="verification-pill" id="verification-pill">Verified</span>
+            </div>
+            <h1 id="sidebar-name">Ava Chen</h1>
+            <p id="sidebar-username">@avachen</p>
+            <p class="sidebar-meta">Member since <span id="sidebar-member-since">April 2024</span></p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Profile navigation">
+          <button class="nav-item active" type="button" data-target="profile-section">Profile</button>
+          <button class="nav-item" type="button" data-target="security-section">Security</button>
+          <button class="nav-item" type="button" data-target="saved-section">Saved Opportunities</button>
+          <button class="nav-item" type="button" data-target="notifications-section">Notifications</button>
+          <button class="nav-item" type="button" data-target="settings-section">Settings</button>
+          <button class="nav-item nav-item-logout" type="button" id="logout-btn">Logout</button>
+        </nav>
+      </aside>
+
+      <main class="main-stage">
+        <header class="main-header">
+          <button class="mobile-nav-toggle" id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="profile-sidebar">☰ Menu</button>
+          <div>
+            <p class="eyebrow">User dashboard</p>
+            <h2>Manage your voice, preferences, and opportunities</h2>
+          </div>
+        </header>
+
+        <section class="hero-card" id="profile-section">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="profile-avatar-large">
+              <img id="hero-avatar" class="avatar-image" src="" alt="Profile preview" />
+            </div>
+            <div class="hero-copy">
+              <p class="card-eyebrow">Your central hub</p>
+              <h3 id="hero-name">Ava Chen</h3>
+              <p class="hero-subtitle" id="hero-subtitle">@avachen • San Francisco, CA</p>
+              <div class="hero-badges">
+                <span class="info-pill" id="hero-profession">Product Designer</span>
+                <span class="info-pill" id="hero-country">United States</span>
+              </div>
+              <p id="hero-bio">Designing AI-first experiences that make career growth feel effortless.</p>
+              <button class="btn btn-primary edit-profile-trigger" type="button">Edit Profile</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Account statistics">
+          <article class="stat-card">
+            <strong id="stat-viewed">182</strong>
+            <span>Opportunities viewed</span>
+          </article>
+          <article class="stat-card">
+            <strong id="stat-saved">24</strong>
+            <span>Opportunities saved</span>
+          </article>
+          <article class="stat-card">
+            <strong id="stat-applications">11</strong>
+            <span>Applications submitted</span>
+          </article>
+          <article class="stat-card">
+            <strong id="stat-completion">87%</strong>
+            <span>Profile completion</span>
+          </article>
+          <article class="stat-card">
+            <strong id="stat-member-since">Apr 2024</strong>
+            <span>Member since</span>
+          </article>
+          <article class="stat-card">
+            <strong id="stat-last-login">Today</strong>
+            <span>Last login</span>
+          </article>
+        </section>
+
+        <section class="content-grid" id="settings-section">
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <p class="card-eyebrow">Personal details</p>
+                <h3>Personal information</h3>
+              </div>
+              <p>Fine-tune the details that shape your Opportunities experience.</p>
+            </div>
+
+            <form id="profile-form" novalidate>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="firstName">First name</label>
+                  <input id="firstName" name="firstName" type="text" required />
+                  <p class="field-error" id="firstName-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="lastName">Last name</label>
+                  <input id="lastName" name="lastName" type="text" required />
+                  <p class="field-error" id="lastName-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="username">Username</label>
+                  <input id="username" name="username" type="text" required />
+                  <p class="field-error" id="username-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="email">Email address</label>
+                  <input id="email" name="email" type="email" required />
+                  <p class="field-error" id="email-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" type="tel" />
+                  <p class="field-error" id="phone-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="country">Country</label>
+                  <input id="country" name="country" type="text" required />
+                  <p class="field-error" id="country-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="city">City</label>
+                  <input id="city" name="city" type="text" required />
+                  <p class="field-error" id="city-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="dob">Date of birth</label>
+                  <input id="dob" name="dob" type="date" />
+                  <p class="field-error" id="dob-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="educationLevel">Education level</label>
+                  <input id="educationLevel" name="educationLevel" type="text" />
+                  <p class="field-error" id="educationLevel-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="fieldOfStudy">Field of study</label>
+                  <input id="fieldOfStudy" name="fieldOfStudy" type="text" />
+                  <p class="field-error" id="fieldOfStudy-error"></p>
+                </div>
+                <div class="field-group">
+                  <label for="occupation">Current occupation</label>
+                  <input id="occupation" name="occupation" type="text" required />
+                  <p class="field-error" id="occupation-error"></p>
+                </div>
+                <div class="field-group wide">
+                  <label for="bio">Short bio</label>
+                  <textarea id="bio" name="bio" maxlength="300" rows="5"></textarea>
+                  <div class="helper-row">
+                    <span class="helper-copy">Introduce yourself in a few words.</span>
+                    <span id="bio-counter" class="helper-copy">0 / 300</span>
+                  </div>
+                  <p class="field-error" id="bio-error"></p>
+                </div>
+              </div>
+
+              <div class="photo-card">
+                <div class="photo-frame">
+                  <img id="photo-preview" class="photo-preview" src="" alt="Profile preview" />
+                </div>
+                <div class="photo-actions">
+                  <label class="btn btn-secondary" for="photoUpload">Upload photo</label>
+                  <input id="photoUpload" name="photoUpload" type="file" accept="image/*" hidden />
+                  <button id="remove-photo" class="btn btn-ghost" type="button">Remove</button>
+                </div>
+                <div class="crop-controls">
+                  <label for="photoZoom">Zoom</label>
+                  <input id="photoZoom" type="range" min="1" max="2.5" step="0.1" value="1" />
+                  <div class="crop-buttons">
+                    <button type="button" class="crop-btn" data-move="left">←</button>
+                    <button type="button" class="crop-btn" data-move="right">→</button>
+                    <button type="button" class="crop-btn" data-move="up">↑</button>
+                    <button type="button" class="crop-btn" data-move="down">↓</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="button-row">
+                <button class="btn btn-primary" id="save-profile-btn" type="submit">
+                  <span class="btn-label">Save Changes</span>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <p class="card-eyebrow">Interests</p>
+                <h3>Skills & interests</h3>
+              </div>
+              <p>Shape the recommendations that matter to you.</p>
+            </div>
+
+            <div class="chip-editor">
+              <label for="skillInput">Add skills</label>
+              <div class="chip-row">
+                <input id="skillInput" type="text" placeholder="e.g. Product Strategy" />
+                <button id="add-skill-btn" class="btn btn-secondary" type="button">Add</button>
+              </div>
+              <div id="skills-list" class="tag-cloud" aria-live="polite"></div>
+            </div>
+
+            <div class="chip-editor">
+              <label>Choose interests</label>
+              <div id="interest-options" class="interest-options"></div>
+              <div class="chip-row">
+                <input id="custom-interest-input" type="text" placeholder="Custom interest" />
+                <button id="add-interest-btn" class="btn btn-secondary" type="button">Add</button>
+              </div>
+              <div id="custom-interests-list" class="tag-cloud" aria-live="polite"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-grid secondary" id="security-section">
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <p class="card-eyebrow">Security</p>
+                <h3>Security & access</h3>
+              </div>
+              <p>Protect your account and stay in control.</p>
+            </div>
+
+            <div class="setting-stack">
+              <div class="setting-row">
+                <div>
+                  <strong>Change password</strong>
+                  <p>Update your password for stronger security.</p>
+                </div>
+                <button class="btn btn-secondary" type="button">Update</button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Connected providers</strong>
+                  <p id="provider-list">Google • GitHub</p>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Two-factor authentication</strong>
+                  <p>Enable future TFA to protect your account.</p>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="tfa-toggle" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <strong>Recent login activity</strong>
+                  <p>Last sign-in from San Francisco • 09:10 AM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card" id="saved-section">
+            <div class="section-heading">
+              <div>
+                <p class="card-eyebrow">Bookmarks</p>
+                <h3>Saved opportunities</h3>
+              </div>
+              <p>Keep your next breakthrough close by.</p>
+            </div>
+            <div id="saved-opportunities-list" class="opportunity-list"></div>
+          </div>
+        </section>
+
+        <section class="content-grid secondary" id="notifications-section">
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <p class="card-eyebrow">Preferences</p>
+                <h3>Notifications</h3>
+              </div>
+              <p>Choose how you want OpportunityOS to keep you informed.</p>
+            </div>
+            <div id="notification-list" class="setting-stack"></div>
+          </div>
+
+          <div class="content-card">
+            <div class="section-heading">
+              <div>
+                <p class="card-eyebrow">Activity</p>
+                <h3>Recent activity</h3>
+              </div>
+            </div>
+            <ul class="activity-list">
+              <li><span>Saved</span><strong>AI Product Design Fellowship</strong></li>
+              <li><span>Applied</span><strong>Global Climate Accelerator</strong></li>
+              <li><span>Updated</span><strong>Profile and preferences</strong></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="auth.js"></script>
+    <script src="profile.js"></script>
+  </body>
+</html>

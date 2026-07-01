@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | OpportunityOS</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        align-items: center;
+        justify-content: center;
+      }
+      .dashboard-card {
+        width: min(620px, 100%);
+        border-radius: 28px;
+        padding: 36px;
+        background: linear-gradient(145deg, rgba(8, 19, 36, 0.94), rgba(4, 9, 19, 0.92));
+        border: 1px solid rgba(110, 223, 255, 0.2);
+        box-shadow: 0 28px 90px rgba(2, 8, 28, 0.4);
+      }
+      .dashboard-card h1 { margin-bottom: 10px; }
+      .dashboard-card p { color: var(--text-muted); line-height: 1.7; }
+      .dashboard-card a {
+        display: inline-flex;
+        margin-top: 18px;
+        color: var(--cyan);
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="dashboard-card">
+      <p class="eyebrow">Welcome aboard</p>
+      <h1>You're inside OpportunityOS.</h1>
+      <p>Your account is ready. This dashboard now links directly into your profile hub so your account, preferences, and opportunities stay connected in one place.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+        <a href="profile.html">Open profile</a>
+        <a href="login.html" id="logout-link">Sign out</a>
+      </div>
+    </main>
+    <script src="auth.js"></script>
+    <script>
+      const currentUser = window.OpportunityOSAuth?.getStoredUser?.();
+      const logoutLink = document.getElementById('logout-link');
+      if (!currentUser) {
+        window.location.replace('login.html');
+      } else if (!currentUser.emailVerified) {
+        window.location.replace('verify-email.html');
+      }
+
+      logoutLink?.addEventListener('click', (event) => {
+        event.preventDefault();
+        window.OpportunityOSAuth?.clearStoredUser?.();
+        window.location.href = 'login.html';
+      });
+    </script>
+  </body>
+</html>

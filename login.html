@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to OpportunityOS and continue exploring AI-powered opportunities." />
+    <meta name="google-signin-client_id" content="" />
+    <title>Sign In | OpportunityOS</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <div class="page-glow glow-a" aria-hidden="true"></div>
+    <div class="page-glow glow-b" aria-hidden="true"></div>
+
+    <main class="auth-shell">
+      <section class="hero-panel" aria-labelledby="login-heading">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">O</div>
+          <div>
+            <p class="brand-name">OpportunityOS</p>
+            <p class="brand-subtitle">Future-ready opportunities</p>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Secure access</p>
+          <h1 id="login-heading">Welcome Back</h1>
+          <p>
+            Continue discovering jobs, internships, scholarships, grants, hackathons,
+            startup funding, and AI-powered recommendations in one elegant workspace.
+          </p>
+        </div>
+
+        <div class="orbital-grid" aria-hidden="true">
+          <span class="particle particle-a"></span>
+          <span class="particle particle-b"></span>
+          <span class="particle particle-c"></span>
+          <span class="particle particle-d"></span>
+          <span class="particle particle-e"></span>
+        </div>
+
+        <div class="insight-strip">
+          <div>
+            <strong>Personalized</strong>
+            <span>Recommendations tuned to your goals</span>
+          </div>
+          <div>
+            <strong>Protected</strong>
+            <span>Secure sign-in with modern auth flows</span>
+          </div>
+          <div>
+            <strong>Instant</strong>
+            <span>Jump back into your dashboard</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-panel" aria-labelledby="login-title">
+        <div class="form-card">
+          <div class="form-header">
+            <p class="card-eyebrow">Secure onboarding</p>
+            <h2 id="login-title">Sign in to OpportunityOS</h2>
+            <p>Use your email and password to continue exploring opportunities with confidence.</p>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="form-grid">
+              <div class="input-group">
+                <input id="email" name="email" type="email" autocomplete="email" placeholder=" " required />
+                <label for="email">Email Address</label>
+                <p class="field-error" id="email-error" role="alert"></p>
+              </div>
+
+              <div class="input-group password-group">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder=" " required />
+                <label for="password">Password</label>
+                <button class="password-toggle" type="button" data-target="password" aria-label="Show password">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 5c5.2 0 9.4 3.2 10.8 7.7a1 1 0 0 1 0 .6C21.4 17.8 17.2 21 12 21S2.6 17.8 1.2 13.3a1 1 0 0 1 0-.6C2.6 8.2 6.8 5 12 5Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z" />
+                  </svg>
+                </button>
+                <p class="field-error" id="password-error" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="login-meta">
+              <label class="checkbox-row" for="rememberMe">
+                <input id="rememberMe" name="rememberMe" type="checkbox" />
+                <span>Remember me</span>
+              </label>
+              <a class="text-link" href="forgot-password.html">Forgot Password?</a>
+            </div>
+
+            <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+
+            <button class="submit-btn" type="submit">
+              <span class="btn-label">Sign In</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+
+            <div class="auth-divider"><span>or continue with</span></div>
+
+            <div class="social-row">
+              <button class="social-btn social-btn-google" type="button" data-provider="google" aria-label="Continue with Google">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M21.6 12.23c0-.79-.07-1.54-.2-2.27H12v4.3h5.39a4.61 4.61 0 0 1-2 3.03v2.5h3.24c1.9-1.75 2.97-4.33 2.97-7.56Z" fill="#4285F4" />
+                  <path d="M12 22c2.7 0 4.96-.89 6.62-2.42l-3.24-2.5c-.89.6-2.03.96-3.38.96-2.6 0-4.8-1.76-5.59-4.12H3.07v2.58A10 10 0 0 0 12 22Z" fill="#34A853" />
+                  <path d="M6.41 13.92A5.99 5.99 0 0 1 6.41 10.08V7.5H3.07a10 10 0 0 0 0 12.84l3.34-2.42Z" fill="#FBBC05" />
+                  <path d="M12 6.04c1.47 0 2.79.5 3.83 1.49l2.87-2.87A9.98 9.98 0 0 0 3.07 7.5l3.34 2.42C7.2 7.8 9.4 6.04 12 6.04Z" fill="#EA4335" />
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+              <button class="social-btn" type="button" data-provider="github">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M12 .5A12 12 0 0 0 0 12.7a12.2 12.2 0 0 0 8.2 11.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.3-1.2-1.7-1.2-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 .1 2.1-.7 2.6-1.3.1-.8.4-1.4.8-1.7-2.7-.3-5.6-1.4-5.6-6.1 0-1.4.5-2.5 1.2-3.4-.1-.3-.5-1.4.1-2.9 0 0 1-.3 3.3 1.2a11.1 11.1 0 0 1 6 0C17.4 3.5 18.4 3.8 18.4 3.8c.6 1.5.2 2.6.1 2.9.8.9 1.2 2 1.2 3.4 0 4.7-2.9 5.8-5.6 6.1.4.3.8 1 .8 2v2.9c0 .3.2.7.8.6A12.2 12.2 0 0 0 24 12.7 12 12 0 0 0 12 .5Z" />
+                </svg>
+                <span>GitHub</span>
+              </button>
+            </div>
+
+            <p class="login-link">New here? <a href="index.html">Create an account</a></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

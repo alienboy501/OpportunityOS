@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OpportunityOS</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="homepage.css" />
   <script type="importmap">
   {
     "imports": {
@@ -51,7 +52,7 @@
         <li><a href="#roadmap">Roadmap</a></li>
         <li><a href="#footer">Contact</a></li>
       </ul>
-      <button class="nav-btn">Sign Up</button>
+      <a class="nav-btn" href="login.html">Sign Up</a>
     </nav>
 
     <main class="hero">
@@ -63,8 +64,8 @@
           opportunity routing, and seamless global collaboration.
         </p>
         <div class="buttons animate-fade-up" data-scroll style="--delay:0.42s;">
-          <a class="primary" href="#features">Get Started</a>
-          <a class="secondary" href="#roadmap">Explore Platform</a>
+          <a class="primary" href="login.html">Get Started</a>
+          <a class="secondary" href="dashboard.html">Explore Platform</a>
         </div>
       </div>
 
@@ -166,9 +167,9 @@
         <a href="#roadmap">Roadmap</a>
       </div>
       <div class="social-links">
-        <a href="#">Twitter</a>
-        <a href="#">LinkedIn</a>
-        <a href="#">Github</a>
+        <a href="https://twitter.com" target="_blank" rel="noreferrer">Twitter</a>
+        <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://github.com" target="_blank" rel="noreferrer">Github</a>
       </div>
     </footer>
   </div>
@@ -182,7 +183,7 @@
         overlay.style.position = 'fixed';
         overlay.style.left = '20px';
         overlay.style.bottom = '20px';
-        overlay.style.zIndex = 9999;
+        overlay.style.zIndex = '9999';
         overlay.style.padding = '16px 20px';
         overlay.style.borderRadius = '16px';
         overlay.style.background = 'rgba(8, 12, 28, 0.96)';
@@ -206,4 +207,3 @@
   <script type="module" src="script.js"></script>
 </body>
 </html>
-

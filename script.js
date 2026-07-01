@@ -623,36 +623,17 @@ const globeBase = new THREE.Mesh(
 );
 scene.add(globeBase);
 
-// Load an earth texture to show continents with diagnostics and fallbacks
 const loader = new THREE.TextureLoader();
 const textureUrls = [
   'https://threejs.org/examples/textures/land_ocean_ice_cloud_2048.jpg',
   'https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/textures/land_ocean_ice_cloud_2048.jpg',
   'https://raw.githubusercontent.com/mrdoob/three.js/master/examples/textures/land_ocean_ice_cloud_2048.jpg'
 ];
-const statusEl = document.createElement('div');
-statusEl.id = 'globe-texture-status';
-Object.assign(statusEl.style, {
-  position: 'absolute',
-  left: '12px',
-  top: '12px',
-  zIndex: 9999,
-  color: '#cfefff',
-  background: 'rgba(2,6,12,0.6)',
-  padding: '6px 10px',
-  borderRadius: '8px',
-  fontSize: '12px',
-  pointerEvents: 'none',
-  display: 'none'
-});
-
-// Removed visible debug hint overlay for a cleaner landing page.
 
 let loaded = false;
 (async function tryLoad() {
   for (const url of textureUrls) {
     try {
-      statusEl.textContent = 'Loading texture...';
       const resp = await fetch(url, { mode: 'cors' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       const blob = await resp.blob();
@@ -663,9 +644,7 @@ let loaded = false;
           (texture) => {
             try { texture.colorSpace = THREE.SRGBColorSpace; } catch (e) { try { texture.encoding = THREE.sRGBEncoding; } catch (e2) { /* ignore */ } }
             globeMaterial.map = texture;
-            // ensure texture displays true colors
             globeMaterial.color.setHex(0xffffff);
-            try { globeMaterial.emissive.setHex(0x000000); } catch (e) { globeMaterial.emissive = 0x000000; }
             globeMaterial.transparent = false;
             globeMaterial.opacity = 1.0;
             globeMaterial.roughness = 0.9;
@@ -674,7 +653,6 @@ let loaded = false;
             try { renderer.outputColorSpace = THREE.SRGBColorSpace; } catch (e) { try { renderer.outputEncoding = THREE.sRGBEncoding; } catch (e2) { /* ignore */ } }
             globeMaterial.needsUpdate = true;
             loaded = true;
-            statusEl.textContent = 'Texture loaded';
             URL.revokeObjectURL(imgURL);
             resolve();
           },
@@ -688,27 +666,10 @@ let loaded = false;
       if (loaded) return;
     } catch (err) {
       console.warn('Texture attempt failed', url, err);
-      statusEl.textContent = 'Failed: ' + url.split('/').pop();
       await new Promise((r) => setTimeout(r, 450));
     }
   }
-  statusEl.textContent = 'All texture attempts failed — showing plain globe';
 })();
-
-// Keyboard toggles for debugging visibility
-window.addEventListener('keydown', (ev) => {
-  const k = ev.key.toLowerCase();
-  if (k === 'g') {
-    grid.visible = !grid.visible;
-    statusEl.textContent = grid.visible ? 'Grid visible' : 'Grid hidden';
-  } else if (k === 'p') {
-    surfacePoints.visible = !surfacePoints.visible;
-    statusEl.textContent = surfacePoints.visible ? 'Points visible' : 'Points hidden';
-  } else if (k === 'r') {
-    rings.forEach((r) => { r.visible = !r.visible; });
-    statusEl.textContent = rings[0].visible ? 'Rings visible' : 'Rings hidden';
-  }
-});
 
 const globeGlow = new THREE.Mesh(
   new THREE.SphereGeometry(globeRadius + 9, 72, 72),
