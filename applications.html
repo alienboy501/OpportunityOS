@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Applications | OpportunityOS</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="bookmarks.css" />
+    <style>
+      .applications-page {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .applications-main {
+        flex: 1;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .page-header h1 {
+        font-size: clamp(1.7rem, 2.4vw, 2.4rem);
+        margin: 0 0 6px;
+      }
+
+      .page-header p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .page-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .stats-grid.apps-stats {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+
+      .app-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .app-toolbar .search-wrap {
+        flex: 1;
+        min-width: 240px;
+      }
+
+      .toolbar-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .toolbar-filters.is-open {
+        display: flex;
+      }
+
+      .toolbar-filters select,
+      .toolbar-filters input {
+        border-radius: 999px;
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+        padding: 10px 12px;
+      }
+
+      .app-grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .app-card {
+        display: grid;
+        gap: 12px;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        transition: transform 0.25s ease, border-color 0.25s ease;
+      }
+
+      .app-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(84, 228, 255, 0.28);
+      }
+
+      .app-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .app-logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(84, 228, 255, 0.24), rgba(42, 124, 255, 0.24));
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .app-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .app-status-badge.draft {
+        background: rgba(255, 179, 94, 0.16);
+        color: #ffb35e;
+      }
+
+      .app-status-badge.submitted {
+        background: rgba(84, 228, 255, 0.14);
+        color: var(--cyan);
+      }
+
+      .app-status-badge.under-review {
+        background: rgba(42, 124, 255, 0.16);
+        color: #8bc7ff;
+      }
+
+      .app-status-badge.shortlisted {
+        background: rgba(72, 207, 129, 0.16);
+        color: #7fe2b3;
+      }
+
+      .app-status-badge.interview {
+        background: rgba(255, 109, 138, 0.16);
+        color: #ff9fb4;
+      }
+
+      .app-status-badge.accepted {
+        background: rgba(50, 216, 164, 0.16);
+        color: #88ebcd;
+      }
+
+      .app-status-badge.rejected {
+        background: rgba(255, 109, 138, 0.16);
+        color: #ff8aa0;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .app-progress {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .progress-track {
+        flex: 1;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.06);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--cyan), var(--blue));
+        transition: width 0.4s ease;
+      }
+
+      .app-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .app-details-panel {
+        display: none;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(4, 12, 26, 0.96);
+        border: 1px solid rgba(84, 228, 255, 0.18);
+      }
+
+      .app-details-panel.open {
+        display: block;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 10px;
+        margin: 12px 0;
+      }
+
+      .timeline-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.04);
+        color: var(--text-muted);
+      }
+
+      .timeline-item.completed {
+        color: var(--text);
+        border: 1px solid rgba(84, 228, 255, 0.18);
+      }
+
+      .timeline-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        box-shadow: inset 0 0 0 2px rgba(255,255,255,0.1);
+      }
+
+      .timeline-item.completed .timeline-dot {
+        background: var(--cyan);
+        box-shadow: 0 0 12px rgba(84, 228, 255, 0.5);
+      }
+
+      .notes-editor {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .notes-editor textarea {
+        min-height: 100px;
+        border-radius: 16px;
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+        padding: 12px;
+      }
+
+      .upcoming-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .upcoming-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(84, 228, 255, 0.14);
+      }
+
+      .upcoming-item.urgent {
+        border-color: rgba(255, 109, 138, 0.28);
+        background: rgba(255, 109, 138, 0.09);
+      }
+
+      .empty-state-card {
+        padding: 40px 24px;
+        text-align: center;
+        border: 1px dashed rgba(84, 228, 255, 0.2);
+        border-radius: 24px;
+        background: rgba(255,255,255,0.03);
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .calendar-cell {
+        padding: 10px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(84, 228, 255, 0.12);
+        min-height: 70px;
+      }
+
+      .calendar-cell.has-event {
+        border-color: rgba(84, 228, 255, 0.28);
+      }
+
+      @media (max-width: 1200px) {
+        .apps-stats {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .app-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .applications-main {
+          padding: 14px;
+        }
+
+        .apps-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .app-toolbar {
+          align-items: stretch;
+        }
+
+        .toolbar-filters {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+        }
+
+        .toolbar-filters.is-open {
+          display: flex;
+        }
+
+        .toolbar-filters select,
+        .toolbar-filters input {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-shell applications-page">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">O</div>
+          <div>
+            <strong>OpportunityOS</strong>
+            <p>Career Command Center</p>
+          </div>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">☰</button>
+
+        <nav class="sidebar-nav" aria-label="Sidebar navigation">
+          <a class="nav-item" href="dashboard.html"><span class="nav-icon">◉</span><span class="nav-label">Dashboard</span></a>
+          <a class="nav-item" href="opportunities.html"><span class="nav-icon">◎</span><span class="nav-label">Opportunities</span></a>
+          <a class="nav-item" href="saved-opportunities.html"><span class="nav-icon">★</span><span class="nav-label">Saved</span></a>
+          <a class="nav-item active" href="applications.html"><span class="nav-icon">▣</span><span class="nav-label">Applications</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">✦</span><span class="nav-label">AI Assistant</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◔</span><span class="nav-label">Notifications</span></a>
+          <a class="nav-item" href="profile.html"><span class="nav-icon">◌</span><span class="nav-label">Profile</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>Application AI</strong>
+          <span>Monitor every submission and upcoming decision window.</span>
+          <button type="button">Sync Data</button>
+        </div>
+      </aside>
+
+      <main class="applications-main">
+        <header class="topbar">
+          <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Open sidebar">☰</button>
+          <label class="search-wrap" for="app-search">
+            <span>⌕</span>
+            <input id="app-search" type="search" placeholder="Search applications..." />
+          </label>
+          <div class="topbar-actions">
+            <button class="icon-btn" type="button">🔔 <span class="badge">3</span></button>
+            <div class="profile-menu">
+              <button class="profile-btn" id="profile-menu-toggle" type="button" aria-expanded="false">
+                <span class="avatar">A</span>
+                <span>Alex</span>
+              </button>
+              <div class="profile-dropdown" id="profile-dropdown" hidden>
+                <a href="profile.html">Profile</a>
+                <a href="settings.html">Settings</a>
+                <button type="button" id="logout-menu">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dashboard-content">
+          <article class="card reveal">
+            <div class="page-header">
+              <div>
+                <span class="eyebrow">Career Operating System</span>
+                <h1>My Applications</h1>
+                <p>Track the progress of every opportunity you have applied for.</p>
+              </div>
+              <div class="page-actions">
+                <button class="ghost-btn" type="button" id="filter-toggle">Filter</button>
+                <a class="primary-btn" href="opportunities.html">Explore Opportunities</a>
+              </div>
+            </div>
+          </article>
+
+          <section class="stats-grid apps-stats" id="stats-grid" aria-label="Application statistics"></section>
+
+          <section class="card reveal">
+            <div class="app-toolbar">
+              <label class="search-wrap" for="applications-search-input">
+                <span>⌕</span>
+                <input id="applications-search-input" type="search" placeholder="Search by title, organization, country, or category" />
+              </label>
+              <div class="toolbar-filters" id="toolbar-filters">
+                <select id="status-filter">
+                  <option value="all">All statuses</option>
+                </select>
+                <select id="category-filter">
+                  <option value="all">All categories</option>
+                </select>
+                <select id="country-filter">
+                  <option value="all">All countries</option>
+                </select>
+                <select id="sort-filter">
+                  <option value="newest">Newest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="deadline">Deadline</option>
+                  <option value="alphabetical">Alphabetical</option>
+                  <option value="status">Status</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-grid">
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h2>Applications</h2>
+                  <p>Monitor all submitted opportunities and next steps.</p>
+                </div>
+              </div>
+              <div class="app-grid" id="applications-list"></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>Upcoming Deadlines</h3>
+                  <p>Priority items with urgency indicators.</p>
+                </div>
+              </div>
+              <div class="upcoming-list" id="upcoming-list"></div>
+            </article>
+          </section>
+
+          <section class="card reveal">
+            <div class="section-head">
+              <div>
+                <h3>Calendar View</h3>
+                <p>See deadlines and interviews in one glance.</p>
+              </div>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+          </section>
+
+          <section class="app-details-panel" id="details-panel" aria-live="polite"></section>
+        </section>
+      </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="bookmarks.js"></script>
+    <script src="toast.js"></script>
+    <script src="applications.js"></script>
+  </body>
+</html>

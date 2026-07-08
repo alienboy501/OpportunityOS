@@ -4,56 +4,211 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard | OpportunityOS</title>
-    <link rel="stylesheet" href="style.css" />
-    <style>
-      body {
-        align-items: center;
-        justify-content: center;
-      }
-      .dashboard-card {
-        width: min(620px, 100%);
-        border-radius: 28px;
-        padding: 36px;
-        background: linear-gradient(145deg, rgba(8, 19, 36, 0.94), rgba(4, 9, 19, 0.92));
-        border: 1px solid rgba(110, 223, 255, 0.2);
-        box-shadow: 0 28px 90px rgba(2, 8, 28, 0.4);
-      }
-      .dashboard-card h1 { margin-bottom: 10px; }
-      .dashboard-card p { color: var(--text-muted); line-height: 1.7; }
-      .dashboard-card a {
-        display: inline-flex;
-        margin-top: 18px;
-        color: var(--cyan);
-        text-decoration: none;
-        font-weight: 600;
-      }
-    </style>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="bookmarks.css" />
   </head>
-  <body>
-    <main class="dashboard-card">
-      <p class="eyebrow">Welcome aboard</p>
-      <h1>You're inside OpportunityOS.</h1>
-      <p>Your account is ready. This dashboard now links directly into your profile hub so your account, preferences, and opportunities stay connected in one place.</p>
-      <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
-        <a href="profile.html">Open profile</a>
-        <a href="login.html" id="logout-link">Sign out</a>
-      </div>
-    </main>
-    <script src="auth.js"></script>
-    <script>
-      const currentUser = window.OpportunityOSAuth?.getStoredUser?.();
-      const logoutLink = document.getElementById('logout-link');
-      if (!currentUser) {
-        window.location.replace('login.html');
-      } else if (!currentUser.emailVerified) {
-        window.location.replace('verify-email.html');
-      }
+  <body class="dashboard-page">
+    <div class="dashboard-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">O</div>
+          <div>
+            <strong>OpportunityOS</strong>
+            <p>Personal Command Center</p>
+          </div>
+        </div>
 
-      logoutLink?.addEventListener('click', (event) => {
-        event.preventDefault();
-        window.OpportunityOSAuth?.clearStoredUser?.();
-        window.location.href = 'login.html';
-      });
-    </script>
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">☰</button>
+
+        <nav class="sidebar-nav" aria-label="Sidebar navigation">
+          <a class="nav-item active" href="#"><span class="nav-icon">◉</span><span class="nav-label">Dashboard</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◎</span><span class="nav-label">Opportunities</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">★</span><span class="nav-label">Saved Opportunities</span></a>
+          <a class="nav-item" href="applications.html"><span class="nav-icon">▣</span><span class="nav-label">Applications</span></a>
+          <a class="nav-item" href="resume-manager.html"><span class="nav-icon">▤</span><span class="nav-label">Resume Manager</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">✦</span><span class="nav-label">AI Assistant</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◔</span><span class="nav-label">Notifications</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">◌</span><span class="nav-label">Profile</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></a>
+          <a class="nav-item" href="#" id="logout-action"><span class="nav-icon">⇢</span><span class="nav-label">Logout</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>AI Sync Ready</strong>
+          <span>Your profile and opportunities are connected for future automation.</span>
+          <button type="button">Connect Data</button>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Open sidebar">☰</button>
+          <label class="search-wrap" for="global-search">
+            <span>⌕</span>
+            <input id="global-search" type="search" placeholder="Search jobs, scholarships, countries, skills..." />
+          </label>
+          <div class="topbar-actions">
+            <button class="icon-btn" type="button">🔔 <span class="badge">4</span></button>
+            <div class="profile-menu">
+              <button class="profile-btn" id="profile-menu-toggle" type="button" aria-expanded="false">
+                <span class="avatar">A</span>
+                <span>Alex</span>
+              </button>
+              <div class="profile-dropdown" id="profile-dropdown" hidden>
+                <a href="profile.html">Profile</a>
+                <a href="settings.html">Settings</a>
+                <button type="button" id="logout-menu">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dashboard-content">
+          <article class="hero-card card reveal">
+            <div>
+              <span class="eyebrow">AI-powered opportunity hub</span>
+              <h1 id="welcome-name">Welcome back, Alex 👋</h1>
+              <p class="hero-meta">
+                <span id="today-date"></span> · “Your next breakthrough is already in motion.”
+              </p>
+              <div class="hero-progress">
+                <div class="progress-row"><span>Profile completion</span><span>82%</span></div>
+                <div class="progress-bar"><span></span></div>
+              </div>
+              <div class="hero-actions">
+                <a class="primary-btn" href="profile.html">Continue Your Journey</a>
+                <button class="ghost-btn" type="button">Explore More</button>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <div class="orbital-ring"></div>
+              <div class="orbital-core"></div>
+              <div class="hero-badge">Live recommendations ready</div>
+            </div>
+          </article>
+
+          <section class="stats-grid" aria-label="Dashboard statistics">
+            <article class="stat-card card reveal">
+              <div class="stat-icon">★</div>
+              <strong class="counter" data-target="128">0</strong>
+              <span>Saved Opportunities</span>
+            </article>
+            <article class="stat-card card reveal">
+              <div class="stat-icon">✦</div>
+              <strong class="counter" data-target="42">0</strong>
+              <span>Applications Submitted</span>
+            </article>
+            <article class="stat-card card reveal">
+              <div class="stat-icon">◌</div>
+              <strong class="counter" data-target="89">0</strong>
+              <span>Jobs Viewed</span>
+            </article>
+            <article class="stat-card card reveal">
+              <div class="stat-icon">✧</div>
+              <strong class="counter" data-target="17">0</strong>
+              <span>Scholarships Found</span>
+            </article>
+            <article class="stat-card card reveal">
+              <div class="stat-icon">⚡</div>
+              <strong class="counter" data-target="24">0</strong>
+              <span>AI Recommendations</span>
+            </article>
+            <article class="stat-card card reveal">
+              <div class="stat-icon">◍</div>
+              <strong class="counter" data-target="82">0</strong>
+              <span>Profile Completion</span>
+            </article>
+          </section>
+
+          <section class="section-grid">
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h2>Recommended for You</h2>
+                  <p>Fresh opportunities tuned to your goals.</p>
+                </div>
+                <button class="ghost-btn" type="button">View all</button>
+              </div>
+              <div class="opportunity-list" id="recommendations-list"></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>Notification Center</h3>
+                  <p>Stay up to date with the latest changes.</p>
+                </div>
+              </div>
+              <div class="opportunity-list" id="notifications-list"></div>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>Saved Opportunities</h3>
+                  <p>Keep your favorite prospects close.</p>
+                </div>
+              </div>
+              <div class="saved-list" id="saved-list"></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>Quick Actions</h3>
+                  <p>Move faster with a single tap.</p>
+                </div>
+              </div>
+              <div class="quick-actions-grid" id="quick-actions"></div>
+            </article>
+          </section>
+
+          <section class="section-grid">
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>Recently Viewed</h3>
+                  <p>Pick up where you left off.</p>
+                </div>
+              </div>
+              <div class="viewed-row" id="viewed-list"></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>Upcoming Deadlines</h3>
+                  <p>Priority items approaching fast.</p>
+                </div>
+              </div>
+              <div class="deadlines-list" id="deadlines-list"></div>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <button class="ai-fab" id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel">✦</button>
+
+    <aside class="ai-panel" id="ai-panel" aria-label="AI assistant panel">
+      <div class="ai-panel-head">
+        <strong>OpportunityOS AI</strong>
+        <button class="ghost-btn" id="ai-close" type="button">Close</button>
+      </div>
+      <div class="ai-panel-body" id="ai-panel-body">
+        <div class="ai-bubble assistant">Welcome! I can help you find the best opportunities and suggest your next move.</div>
+      </div>
+      <form class="ai-form" id="ai-form">
+        <input id="ai-input" type="text" placeholder="Ask for recommendations..." />
+        <button type="submit">Send</button>
+      </form>
+    </aside>
+
+    <script src="auth.js"></script>
+    <script src="bookmarks.js"></script>
+    <script src="toast.js"></script>
+    <script src="dashboard.js"></script>
   </body>
 </html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opportunities | OpportunityOS</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="bookmarks.css" />
+    <style>
+      .opportunities-page {
+        display: flex;
+        min-height: 100vh;
+      }
+      .filters-panel {
+        width: 300px;
+        padding: 20px;
+        background: rgba(2, 10, 24, 0.78);
+        border-right: 1px solid rgba(84, 228, 255, 0.12);
+        backdrop-filter: blur(16px);
+      }
+      .filters-panel h2,
+      .filters-panel h3 {
+        margin: 0 0 10px;
+      }
+      .filters-panel label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 6px 0;
+        color: var(--text-muted);
+      }
+      .filters-panel select,
+      .filters-panel input {
+        width: 100%;
+        margin-top: 8px;
+        border-radius: 12px;
+        padding: 10px 12px;
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+      }
+      .content-panel {
+        flex: 1;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .hero-panel {
+        padding: 24px;
+      }
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .category-card {
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(84, 228, 255, 0.12);
+      }
+      .category-card strong {
+        display: block;
+        margin-top: 8px;
+      }
+      .card-list {
+        display: grid;
+        gap: 14px;
+      }
+      .op-card {
+        display: grid;
+        gap: 10px;
+      }
+      .op-card .top-row,
+      .op-card .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .skeleton {
+        height: 16px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(255,255,255,0.08), rgba(255,255,255,0.14), rgba(255,255,255,0.08));
+        background-size: 200% 100%;
+        animation: shimmer 1.2s linear infinite;
+      }
+      .skeleton-block {
+        height: 120px;
+        border-radius: 18px;
+      }
+      .empty-state {
+        padding: 24px;
+        border-radius: 20px;
+        border: 1px dashed rgba(84, 228, 255, 0.2);
+        text-align: center;
+        color: var(--text-muted);
+      }
+      .details-sheet {
+        display: none;
+        padding: 20px;
+        border-radius: 24px;
+        background: rgba(4, 12, 26, 0.96);
+        border: 1px solid rgba(84, 228, 255, 0.16);
+      }
+      .details-sheet.open {
+        display: block;
+      }
+      .ai-assistant-card {
+        padding: 0;
+        overflow: hidden;
+      }
+      .assistant-shell {
+        display: grid;
+        grid-template-columns: 250px minmax(0, 1fr) 300px;
+        min-height: 760px;
+      }
+      .assistant-history-panel,
+      .assistant-side-panel {
+        padding: 20px;
+        background: rgba(3, 10, 24, 0.72);
+        backdrop-filter: blur(16px);
+      }
+      .assistant-history-panel {
+        border-right: 1px solid rgba(84, 228, 255, 0.12);
+      }
+      .assistant-side-panel {
+        border-left: 1px solid rgba(84, 228, 255, 0.12);
+      }
+      .assistant-sidebar-head,
+      .assistant-side-card .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .assistant-sidebar-head h3,
+      .assistant-side-card h3 {
+        margin: 0 0 4px;
+      }
+      .assistant-sidebar-head p,
+      .assistant-side-card p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+      }
+      .assistant-pill-btn,
+      .assistant-icon-btn,
+      .assistant-send-btn,
+      .assistant-history-action,
+      .assistant-history-main,
+      .quick-action-btn,
+      .suggestion-chip {
+        border: 1px solid rgba(84, 228, 255, 0.15);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      }
+      .assistant-pill-btn,
+      .assistant-send-btn {
+        border-radius: 999px;
+        padding: 9px 12px;
+      }
+      .assistant-send-btn {
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #021226;
+        font-weight: 700;
+      }
+      .assistant-icon-btn,
+      .assistant-history-action {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+      }
+      .assistant-pill-btn:hover,
+      .assistant-icon-btn:hover,
+      .assistant-send-btn:hover,
+      .assistant-history-action:hover,
+      .assistant-history-main:hover,
+      .quick-action-btn:hover,
+      .suggestion-chip:hover {
+        transform: translateY(-2px);
+        border-color: rgba(84, 228, 255, 0.32);
+      }
+      .assistant-history-list,
+      .assistant-side-list,
+      .assistant-feature-list {
+        display: grid;
+        gap: 10px;
+      }
+      .assistant-history-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .assistant-history-main {
+        flex: 1;
+        text-align: left;
+        padding: 12px;
+        border-radius: 16px;
+      }
+      .assistant-history-main strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .assistant-history-main span {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+      }
+      .assistant-history-item.active .assistant-history-main {
+        background: linear-gradient(90deg, rgba(84, 228, 255, 0.18), rgba(42, 124, 255, 0.12));
+        border-color: rgba(84, 228, 255, 0.24);
+      }
+      .assistant-history-controls {
+        display: flex;
+        gap: 6px;
+      }
+      .assistant-chat-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+      }
+      .assistant-welcome {
+        border-radius: 24px;
+        padding: 20px;
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        background: linear-gradient(135deg, rgba(84, 228, 255, 0.12), rgba(42, 124, 255, 0.12));
+      }
+      .assistant-welcome.is-hidden {
+        display: none;
+      }
+      .assistant-welcome-hero {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+      .assistant-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #021226;
+        font-size: 1.3rem;
+        font-weight: 800;
+        box-shadow: 0 0 32px rgba(84, 228, 255, 0.22);
+      }
+      .assistant-welcome h2 {
+        margin: 0 0 6px;
+      }
+      .assistant-welcome p {
+        margin: 0;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .assistant-quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .quick-action-btn {
+        border-radius: 16px;
+        padding: 12px;
+        text-align: left;
+      }
+      .assistant-chat {
+        flex: 1;
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow: auto;
+        padding-right: 4px;
+      }
+      .assistant-message {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        max-width: 92%;
+      }
+      .assistant-message.user {
+        margin-left: auto;
+        flex-direction: row-reverse;
+      }
+      .assistant-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(84, 228, 255, 0.14);
+        border: 1px solid rgba(84, 228, 255, 0.24);
+        display: grid;
+        place-items: center;
+        font-size: 0.92rem;
+        flex-shrink: 0;
+      }
+      .assistant-bubble {
+        padding: 12px 14px;
+        border-radius: 18px;
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .assistant-message.user .assistant-bubble {
+        background: linear-gradient(135deg, rgba(84, 228, 255, 0.18), rgba(42, 124, 255, 0.16));
+        border-color: rgba(84, 228, 255, 0.28);
+      }
+      .assistant-message .assistant-timestamp {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .assistant-typing {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 14px;
+        border-radius: 18px;
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+        width: fit-content;
+      }
+      .typing-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        animation: pulseDot 1s ease-in-out infinite;
+      }
+      .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+      .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+      .assistant-suggestions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .assistant-inline-label {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.86rem;
+      }
+      .assistant-suggestion-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .suggestion-chip {
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+      .assistant-input-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 20px;
+        border: 1px solid rgba(84, 228, 255, 0.14);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .assistant-input-row textarea {
+        flex: 1;
+        resize: none;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        min-height: 46px;
+        max-height: 126px;
+      }
+      .assistant-input-row textarea:focus {
+        outline: none;
+      }
+      .assistant-side-card {
+        padding: 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(84, 228, 255, 0.1);
+      }
+      .assistant-side-item,
+      .assistant-feature-item {
+        padding: 10px 12px;
+        border-radius: 16px;
+        border: 1px solid rgba(84, 228, 255, 0.12);
+        background: rgba(255,255,255,0.03);
+      }
+      .assistant-side-item strong,
+      .assistant-feature-item strong {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .assistant-side-item p,
+      .assistant-feature-item p {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: 0.84rem;
+        line-height: 1.45;
+      }
+      .toast-container {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 1000;
+        display: grid;
+        gap: 10px;
+        max-width: min(360px, calc(100vw - 24px));
+      }
+      .toast {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(5, 16, 32, 0.94);
+        border: 1px solid rgba(84, 228, 255, 0.18);
+        backdrop-filter: blur(16px);
+        box-shadow: 0 18px 40px rgba(2, 8, 24, 0.35);
+        transform: translateY(10px);
+        opacity: 0;
+        transition: transform 220ms ease, opacity 220ms ease;
+      }
+      .toast.toast-enter {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .toast.toast-exit {
+        transform: translateY(8px);
+        opacity: 0;
+      }
+      .toast-content {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+      }
+      .toast-message {
+        color: var(--text);
+        line-height: 1.45;
+      }
+      .toast-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: rgba(84, 228, 255, 0.13);
+        color: var(--cyan);
+        flex-shrink: 0;
+      }
+      .toast-action,
+      .toast-close {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+      }
+      .toast-close {
+        padding: 0;
+      }
+      @keyframes shimmer {
+        from { background-position: 200% 0; }
+        to { background-position: -200% 0; }
+      }
+      @keyframes pulseDot {
+        0%, 80%, 100% { transform: scale(0.7); opacity: 0.45; }
+        40% { transform: scale(1); opacity: 1; }
+      }
+      @media (max-width: 1180px) {
+        .opportunities-page { flex-direction: column; }
+        .filters-panel { width: 100%; border-right: 0; border-bottom: 1px solid rgba(84, 228, 255, 0.12); }
+        .assistant-shell { grid-template-columns: 1fr; }
+        .assistant-history-panel,
+        .assistant-side-panel {
+          border: 0;
+          border-top: 1px solid rgba(84, 228, 255, 0.12);
+        }
+        .assistant-history-panel { order: 3; }
+        .assistant-side-panel { order: 4; }
+      }
+      @media (max-width: 700px) {
+        .content-panel { padding: 14px; }
+        .category-grid { grid-template-columns: 1fr; }
+        .assistant-quick-actions { grid-template-columns: 1fr 1fr; }
+        .assistant-input-row { flex-wrap: wrap; }
+        .assistant-send-btn { width: 100%; }
+      }
+    </style>
+  </head>
+  <body class="dashboard-page">
+    <div class="opportunities-page">
+      <aside class="filters-panel" aria-label="Opportunity filters">
+        <h2>Filters</h2>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Search</h3>
+          <input id="search-input" type="search" placeholder="Search keywords, skills, countries..." />
+        </div>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Country</h3>
+          <select id="country-filter"><option value="">All countries</option></select>
+        </div>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Category</h3>
+          <div id="category-filters"></div>
+        </div>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Deadline</h3>
+          <select id="deadline-filter">
+            <option value="">Any deadline</option>
+            <option value="soon">Soon</option>
+            <option value="month">This month</option>
+            <option value="later">Later</option>
+          </select>
+        </div>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Education</h3>
+          <select id="education-filter">
+            <option value="">Any level</option>
+            <option value="Bachelor">Bachelor</option>
+            <option value="Master">Master</option>
+            <option value="PhD">PhD</option>
+          </select>
+        </div>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Experience</h3>
+          <select id="experience-filter">
+            <option value="">Any level</option>
+            <option value="Entry">Entry</option>
+            <option value="Mid">Mid</option>
+            <option value="Senior">Senior</option>
+          </select>
+        </div>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Work Style</h3>
+          <label><input type="checkbox" value="Remote" class="filter-checkbox" /> Remote</label>
+          <label><input type="checkbox" value="On-site" class="filter-checkbox" /> On-site</label>
+        </div>
+        <div class="card" style="padding:16px; margin-bottom:14px;">
+          <h3>Employment</h3>
+          <label><input type="checkbox" value="Full-time" class="filter-checkbox" /> Full-time</label>
+          <label><input type="checkbox" value="Part-time" class="filter-checkbox" /> Part-time</label>
+        </div>
+        <div class="card" style="padding:16px;">
+          <h3>Funding</h3>
+          <label><input type="checkbox" value="Paid" class="filter-checkbox" /> Paid</label>
+          <label><input type="checkbox" value="Unpaid" class="filter-checkbox" /> Unpaid</label>
+        </div>
+      </aside>
+
+      <main class="content-panel">
+        <section class="card hero-panel reveal">
+          <span class="eyebrow">Opportunity Marketplace</span>
+          <h1>Explore Opportunities</h1>
+          <p class="hero-meta">Discover jobs, scholarships, internships, grants, competitions, hackathons, and funding opportunities from around the world.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="dashboard.html">Go to Dashboard</a>
+            <button class="ghost-btn" type="button">AI Match Me</button>
+          </div>
+        </section>
+
+        <section class="card ai-assistant-card reveal" aria-labelledby="assistant-title">
+          <div class="assistant-shell">
+            <aside class="assistant-history-panel" aria-label="Conversation history">
+              <div class="assistant-sidebar-head">
+                <div>
+                  <p class="eyebrow">AI Companion</p>
+                  <h3>Conversations</h3>
+                </div>
+                <button class="assistant-pill-btn" id="assistant-new-chat" type="button">+ New</button>
+              </div>
+              <div class="assistant-history-list" id="assistant-history-list"></div>
+            </aside>
+
+            <section class="assistant-chat-panel" aria-label="OpportunityOS AI assistant">
+              <div class="assistant-welcome" id="assistant-welcome">
+                <div class="assistant-welcome-hero">
+                  <div class="assistant-icon">✦</div>
+                  <div>
+                    <h2 id="assistant-title">OpportunityOS AI Assistant</h2>
+                    <p>I’m here to help you discover opportunities, plan your career, and answer your questions.</p>
+                  </div>
+                </div>
+                <div class="assistant-quick-actions" id="assistant-quick-actions"></div>
+              </div>
+
+              <div class="assistant-chat" id="assistant-chat" role="log" aria-live="polite"></div>
+
+              <div class="assistant-suggestions">
+                <p class="assistant-inline-label">Suggested prompts</p>
+                <div class="assistant-suggestion-chips" id="assistant-suggestion-chips"></div>
+              </div>
+
+              <form class="assistant-input-row" id="assistant-form">
+                <button class="assistant-icon-btn" data-utility-action="voice" type="button" aria-label="Voice input">🎙️</button>
+                <textarea id="assistant-input" rows="1" placeholder="Ask about jobs, scholarships, internships, or career strategy..."></textarea>
+                <button class="assistant-icon-btn" data-utility-action="attach" type="button" aria-label="Attach files">📎</button>
+                <button class="assistant-send-btn" type="submit">Send</button>
+              </form>
+            </section>
+
+            <aside class="assistant-side-panel" aria-label="AI recommendations">
+              <div class="assistant-side-card">
+                <div class="section-head">
+                  <div>
+                    <h3>Recommended Now</h3>
+                    <p>Matches tuned to your goals</p>
+                  </div>
+                </div>
+                <div class="assistant-side-list" id="assistant-side-list"></div>
+              </div>
+              <div class="assistant-side-card" style="margin-top:12px;">
+                <div class="section-head">
+                  <div>
+                    <h3>AI Toolkit</h3>
+                    <p>Planned intelligence modules</p>
+                  </div>
+                </div>
+                <div class="assistant-feature-list" id="assistant-feature-list"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="card reveal">
+          <div class="section-head">
+            <div>
+              <h3>Categories</h3>
+              <p>Browse by opportunity type</p>
+            </div>
+          </div>
+          <div class="category-grid" id="category-grid"></div>
+        </section>
+
+        <section class="card reveal">
+          <div class="section-head">
+            <div>
+              <h3>Recommended for You</h3>
+              <p>Tailored matches based on your profile.</p>
+            </div>
+          </div>
+          <div class="card-list" id="recommendations-list"></div>
+        </section>
+
+        <section class="card reveal">
+          <div class="section-head">
+            <div>
+              <h3>All Opportunities</h3>
+              <p>Browse the latest global opportunities.</p>
+            </div>
+          </div>
+          <div class="card-list" id="opportunity-list"></div>
+        </section>
+
+        <section class="details-sheet" id="details-sheet" aria-live="polite"></section>
+      </main>
+    </div>
+
+    <script src="bookmarks.js"></script>
+    <script src="toast.js"></script>
+    <script src="opportunities.js"></script>
+  </body>
+</html>

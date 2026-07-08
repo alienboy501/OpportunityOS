@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Manager | OpportunityOS</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="bookmarks.css" />
+    <style>
+      .resume-page {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .resume-main {
+        flex: 1;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .resume-header-card {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .resume-icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(84, 228, 255, 0.22), rgba(42, 124, 255, 0.22));
+        color: var(--cyan);
+        font-size: 1.2rem;
+      }
+
+      .resume-overview-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .overview-card {
+        display: grid;
+        gap: 14px;
+      }
+
+      .overview-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .overview-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--text-muted);
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+
+      .overview-item strong {
+        color: var(--text);
+      }
+
+      .resume-upload-area {
+        border: 1px dashed rgba(84, 228, 255, 0.24);
+        border-radius: 24px;
+        padding: 24px;
+        text-align: center;
+        background: rgba(255,255,255,0.03);
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+
+      .resume-upload-area.drag-over {
+        border-color: var(--cyan);
+        transform: translateY(-2px);
+      }
+
+      .upload-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .progress-shell {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.08);
+        overflow: hidden;
+        margin-top: 12px;
+      }
+
+      .progress-shell span {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--cyan), var(--blue));
+        transition: width 0.2s ease;
+      }
+
+      .resume-grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .history-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .history-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(84, 228, 255, 0.12);
+      }
+
+      .history-card .history-meta {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .history-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .insight-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .insight-card {
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(84, 228, 255, 0.12);
+        display: grid;
+        gap: 8px;
+      }
+
+      .score-ring {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(var(--cyan) 0 78%, rgba(255,255,255,0.08) 78% 100%);
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .match-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .match-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(84, 228, 255, 0.12);
+      }
+
+      .empty-state {
+        padding: 36px 24px;
+        border-radius: 24px;
+        border: 1px dashed rgba(84, 228, 255, 0.22);
+        text-align: center;
+        background: rgba(255,255,255,0.03);
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(1, 7, 16, 0.74);
+        backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 50;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: min(760px, 100%);
+        max-height: 85vh;
+        overflow: auto;
+        border-radius: 24px;
+        background: rgba(5, 14, 28, 0.98);
+        border: 1px solid rgba(84, 228, 255, 0.2);
+        padding: 20px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+
+      @media (max-width: 1120px) {
+        .resume-overview-grid,
+        .resume-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .resume-main {
+          padding: 12px;
+        }
+
+        .insight-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .history-card,
+        .match-card {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .upload-actions {
+          justify-content: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body class="dashboard-page">
+    <div class="dashboard-shell resume-page">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">O</div>
+          <div>
+            <strong>OpportunityOS</strong>
+            <p>Career Command Center</p>
+          </div>
+        </div>
+
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Toggle sidebar">☰</button>
+
+        <nav class="sidebar-nav" aria-label="Sidebar navigation">
+          <a class="nav-item" href="dashboard.html"><span class="nav-icon">◉</span><span class="nav-label">Dashboard</span></a>
+          <a class="nav-item" href="opportunities.html"><span class="nav-icon">◎</span><span class="nav-label">Opportunities</span></a>
+          <a class="nav-item" href="saved-opportunities.html"><span class="nav-icon">★</span><span class="nav-label">Saved</span></a>
+          <a class="nav-item" href="applications.html"><span class="nav-icon">▣</span><span class="nav-label">Applications</span></a>
+          <a class="nav-item active" href="resume-manager.html"><span class="nav-icon">▤</span><span class="nav-label">Resume Manager</span></a>
+          <a class="nav-item" href="#"><span class="nav-icon">✦</span><span class="nav-label">AI Assistant</span></a>
+          <a class="nav-item" href="profile.html"><span class="nav-icon">◌</span><span class="nav-label">Profile</span></a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>Secure Document Vault</strong>
+          <span>Your resumes are prepared for secure cloud integration.</span>
+          <button type="button">Enable Sync</button>
+        </div>
+      </aside>
+
+      <main class="resume-main">
+        <header class="topbar">
+          <button class="mobile-toggle" id="mobile-toggle" type="button" aria-label="Open sidebar">☰</button>
+          <label class="search-wrap" for="resume-search">
+            <span>⌕</span>
+            <input id="resume-search" type="search" placeholder="Search resumes or opportunities" />
+          </label>
+          <div class="topbar-actions">
+            <button class="icon-btn" type="button">🔔 <span class="badge">2</span></button>
+            <div class="profile-menu">
+              <button class="profile-btn" id="profile-menu-toggle" type="button" aria-expanded="false">
+                <span class="avatar">A</span>
+                <span>Alex</span>
+              </button>
+              <div class="profile-dropdown" id="profile-dropdown" hidden>
+                <a href="profile.html">Profile</a>
+                <a href="settings.html">Settings</a>
+                <button type="button" id="logout-menu">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <section class="dashboard-content">
+          <article class="card reveal resume-header-card">
+            <div style="display:flex; gap:14px; align-items:flex-start;">
+              <div class="resume-icon">⎘</div>
+              <div>
+                <span class="eyebrow">Professional Workspace</span>
+                <h1 style="margin:0 0 6px; font-size: clamp(1.7rem, 2.4vw, 2.3rem);">Resume Manager</h1>
+                <p style="margin:0; color:var(--text-muted);">Upload, organize, and manage your professional resumes for future opportunities.</p>
+              </div>
+            </div>
+            <div class="page-actions">
+              <button class="primary-btn" id="upload-trigger" type="button">Upload New Resume</button>
+            </div>
+          </article>
+
+          <section class="resume-overview-grid">
+            <article class="card reveal overview-card">
+              <div class="section-head">
+                <div>
+                  <h2>Active Resume</h2>
+                  <p>Current primary document for applications.</p>
+                </div>
+              </div>
+              <div id="active-resume-panel" class="overview-list"></div>
+              <div class="action-row" id="active-actions"></div>
+            </article>
+
+            <article class="card reveal overview-card">
+              <div class="section-head">
+                <div>
+                  <h3>Upload Resume</h3>
+                  <p>Drag and drop or browse files securely.</p>
+                </div>
+              </div>
+              <div id="upload-dropzone" class="resume-upload-area" tabindex="0" role="button" aria-label="Upload resume file">
+                <strong>Drop your resume here</strong>
+                <p style="color:var(--text-muted); margin:8px 0 0;">PDF, DOC, or DOCX up to 8MB</p>
+                <div class="upload-actions">
+                  <label class="primary-btn" for="resume-file-input" style="display:inline-block; cursor:pointer;">Browse Files</label>
+                  <input id="resume-file-input" class="sr-only" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                  <button class="ghost-btn" id="replace-trigger" type="button">Replace Resume</button>
+                </div>
+                <div id="upload-progress" class="progress-shell" aria-hidden="true" style="display:none;"><span></span></div>
+                <p id="upload-status" style="margin:10px 0 0; color:var(--text-muted);">Upload progress will appear here.</p>
+              </div>
+            </article>
+          </section>
+
+          <section class="resume-grid">
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>Resume History</h3>
+                  <p>Maintain multiple versions and switch between them easily.</p>
+                </div>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="section-head">
+                <div>
+                  <h3>AI Resume Insights</h3>
+                  <p>Placeholder analysis ready for future AI integration.</p>
+                </div>
+              </div>
+              <div class="insight-grid">
+                <div class="insight-card">
+                  <div class="score-ring">78%</div>
+                  <strong>Resume Score</strong>
+                  <span style="color:var(--text-muted);">Strong profile clarity and impact.</span>
+                </div>
+                <div class="insight-card">
+                  <strong>ATS Compatibility</strong>
+                  <span style="color:var(--text-muted);">High keyword alignment</span>
+                  <div class="progress-shell" style="margin-top:4px;"><span style="width:84%"></span></div>
+                </div>
+                <div class="insight-card">
+                  <strong>Skills Detected</strong>
+                  <span style="color:var(--text-muted);">Product Design · UX Research · Strategy</span>
+                </div>
+                <div class="insight-card">
+                  <strong>Missing Skills</strong>
+                  <span style="color:var(--text-muted);">Data Analysis · AI Prompting</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="card reveal">
+            <div class="section-head">
+              <div>
+                <h3>Best Matches</h3>
+                <p>Sample opportunities that align well with your current resume.</p>
+              </div>
+            </div>
+            <div id="best-matches" class="match-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="resume-preview-modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="preview-title">
+        <div class="section-head">
+          <div>
+            <h3 id="preview-title">Resume Preview</h3>
+            <p id="preview-subtitle">Preview the uploaded document.</p>
+          </div>
+          <button class="ghost-btn" id="close-preview" type="button">Close</button>
+        </div>
+        <div id="preview-content" style="min-height: 240px; display:grid; place-items:center; color:var(--text-muted);">
+          Preview placeholder for the selected resume.
+        </div>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="toast.js"></script>
+    <script src="resume-manager.js"></script>
+  </body>
+</html>
